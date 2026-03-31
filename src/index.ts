@@ -331,6 +331,56 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           required: ["pageTitle", "targetLineText", "text"],
         },
       },
+      {
+        name: getToolName("replace_content"),
+        description: `Replace all content (except title) of a Scrapbox page on ${SERVICE_LABEL}. The page title is preserved; everything below it is replaced with the new content. Uses ${projectName} project as default if projectName is not specified.`,
+        inputSchema: {
+          type: "object",
+          properties: {
+            pageTitle: {
+              type: "string",
+              description: "Title of the page to modify",
+            },
+            newContent: {
+              type: "string",
+              description: "New content to replace the page body in markdown format (default) or Scrapbox syntax (when format is 'scrapbox'). Can contain multiple lines separated by newline characters. The page title is preserved automatically.",
+            },
+            projectName: {
+              type: "string",
+              description: `Target project name. If not specified, defaults to '${projectName}'.`,
+            },
+            format: {
+              type: "string",
+              enum: ["markdown", "scrapbox"],
+              description: "Content format of the text. 'markdown' (default) converts Markdown to Scrapbox syntax. 'scrapbox' passes content through as-is, preserving Scrapbox-native indentation and syntax.",
+            },
+          },
+          required: ["pageTitle", "newContent"],
+        },
+      },
+      {
+        name: getToolName("delete_lines"),
+        description: `Delete lines from a Scrapbox page on ${SERVICE_LABEL} by exact text match. The page title line is always preserved. Uses ${projectName} project as default if projectName is not specified.`,
+        inputSchema: {
+          type: "object",
+          properties: {
+            pageTitle: {
+              type: "string",
+              description: "Title of the page to modify",
+            },
+            lineTexts: {
+              type: "array",
+              items: { type: "string" },
+              description: "Array of exact line texts to delete. Each string must match the full line text exactly.",
+            },
+            projectName: {
+              type: "string",
+              description: `Target project name. If not specified, defaults to '${projectName}'.`,
+            },
+          },
+          required: ["pageTitle", "lineTexts"],
+        },
+      },
     ];
   
   
