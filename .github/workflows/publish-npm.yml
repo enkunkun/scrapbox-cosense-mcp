@@ -8,7 +8,7 @@ on:
 
 jobs:
   quality-check:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
     - name: コードをチェックアウト
@@ -42,7 +42,7 @@ jobs:
 
   publish:
     needs: quality-check
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     permissions:
       contents: read
       id-token: write
